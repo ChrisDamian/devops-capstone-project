@@ -1,5 +1,6 @@
 # DevOps Capstone Template
 
+[![Build Status](https://github.com/ChrisDamian/devops-capstone-project/actions/workflows/ci-build.yaml/badge.svg)](https://github.com/ChrisDamian/devops-capstone-project/actions/workflows/ci-build.yaml)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Python 3.9](https://img.shields.io/badge/Python-3.9-green.svg)](https://shields.io/)
 
@@ -121,6 +122,45 @@ Please only use these commands for working stand-alone on your own computer with
     ```
 
 You can now perform Tekton development locally, just like in the Cloud IDE lab environment.
+
+## Sprint 1: Customer Accounts REST API (TDD)
+
+### Project Purpose & Implemented REST Operations
+The `service` package implements the Customer Accounts RESTful microservice backed by SQLAlchemy (`Account` model in `service/models.py`):
+- **CREATE**: `POST /accounts` → `201 Created` (with `Location` header)
+- **LIST**: `GET /accounts` → `200 OK`
+- **READ**: `GET /accounts/<int:account_id>` → `200 OK` / `404 Not Found`
+- **UPDATE**: `PUT /accounts/<int:account_id>` → `200 OK` / `404 Not Found`
+- **DELETE**: `DELETE /accounts/<int:account_id>` → `204 No Content`
+
+### Environment, Tests & Coverage
+- **Cloud IDE / Linux**: `source bin/setup.sh`, `make db`, `make install`, `make tests`, `make lint`
+- **Local Windows / Python 3.11+ (SQLite fallback)**:
+  ```powershell
+  $env:DATABASE_URI="sqlite:///:memory:"
+  .\.venv\Scripts\coverage.exe run --source=service -m unittest discover -s tests -v
+  .\.venv\Scripts\coverage.exe report -m
+  ```
+- **Required Coverage Threshold**: **95%** (currently verified at **95%** across 30 tests).
+
+### Starting the Service & Curl Verification
+Start locally on `http://127.0.0.1:8080` (`FLASK_APP=service:app`, `flask run --host=127.0.0.1 --port=8080`) and verify with `curl` (or `scripts/verify_api.sh` in bash):
+```bash
+BASE_URL="http://127.0.0.1:8080"
+curl -X POST "$BASE_URL/accounts" -H "Content-Type: application/json" \
+  -d '{"name":"Ada Lovelace","email":"ada@example.test","address":"10 Analytical Way","phone_number":"555-0101"}'
+curl "$BASE_URL/accounts"
+curl "$BASE_URL/accounts/1"
+curl -X PUT "$BASE_URL/accounts/1" -H "Content-Type: application/json" \
+  -d '{"name":"Ada Byron","email":"ada@example.test","address":"42 Engine Ln","phone_number":"555-0199"}'
+curl -X DELETE "$BASE_URL/accounts/1"
+```
+
+### Branch, Documentation & Academic Integrity
+- Work is organized on branch `feature/sprint-1-rest-tdd` for review via Pull Request before merging to `main`.
+- Additional guides: [docs/sprint-1-tdd-playbook.md](docs/sprint-1-tdd-playbook.md), [docs/sprint-1-cheat-sheet.md](docs/sprint-1-cheat-sheet.md), [docs/sprint-1-completion-audit.md](docs/sprint-1-completion-audit.md).
+- **Troubleshooting**: `psycopg2-binary==2.9.3` requires PostgreSQL headers (`pg_config`) on Windows; use `DATABASE_URI` with SQLite locally or run in the Cloud IDE / Docker container.
+- **Academic Integrity**: The learner must independently review all code, tests, coverage outputs, GitHub Kanban board states, and live `curl` results before making any Coursera submission declarations.
 
 ## Author
 
