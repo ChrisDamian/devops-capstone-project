@@ -1,0 +1,84 @@
+test_db_create (test_cli_commands.TestFlaskCLI.test_db_create)
+It should call the db-create command ... ok
+test_add_a_account (test_models.TestAccount.test_add_a_account)
+It should Create an account and add it to the database ... ok
+test_create_an_account (test_models.TestAccount.test_create_an_account)
+It should Create an Account and assert that it exists ... ok
+test_delete_an_account (test_models.TestAccount.test_delete_an_account)
+It should Delete an account from the database ... ok
+test_deserialize_an_account (test_models.TestAccount.test_deserialize_an_account)
+It should Deserialize an account ... ok
+test_deserialize_with_key_error (test_models.TestAccount.test_deserialize_with_key_error)
+It should not Deserialize an account with a KeyError ... ok
+test_deserialize_with_type_error (test_models.TestAccount.test_deserialize_with_type_error)
+It should not Deserialize an account with a TypeError ... ok
+test_deserialize_without_date_joined (test_models.TestAccount.test_deserialize_without_date_joined)
+It should Deserialize an account defaulting date_joined to today ... ok
+test_find_by_name (test_models.TestAccount.test_find_by_name)
+It should Find an Account by name ... ok
+test_list_all_accounts (test_models.TestAccount.test_list_all_accounts)
+It should List all Accounts in the database ... ok
+test_read_account (test_models.TestAccount.test_read_account)
+It should Read an account ... C:\Users\user\Desktop\devops-capstone-project\service\models.py:76: LegacyAPIWarning: Deprecated API features detected! These feature(s) are not compatible with SQLAlchemy 2.0. To prevent incompatible upgrades prior to updating applications, ensure requirements files are pinned to "sqlalchemy<2.0". Set environment variable SQLALCHEMY_WARN_20=1 to show all deprecation warnings.  Set environment variable SQLALCHEMY_SILENCE_UBER_WARNING=1 to silence this message. (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+  return cls.query.get(by_id)
+ok
+test_repr_account (test_models.TestAccount.test_repr_account)
+It should return a string representation of an Account ... ok
+test_serialize_an_account (test_models.TestAccount.test_serialize_an_account)
+It should Serialize an account ... ok
+test_update_account (test_models.TestAccount.test_update_account)
+It should Update an account ... ok
+test_bad_request (test_routes.TestAccountService.test_bad_request)
+It should not Create an Account when sending the wrong data ... ok
+test_cors_security (test_routes.TestAccountService.test_cors_security)
+It should return a CORS header ... ok
+test_create_account (test_routes.TestAccountService.test_create_account)
+It should Create a new Account ... ok
+test_delete_account (test_routes.TestAccountService.test_delete_account)
+It should Delete an Account ... ok
+test_delete_account_not_found (test_routes.TestAccountService.test_delete_account_not_found)
+It should return 204_NO_CONTENT when Deleting a non-existent Account ... ok
+test_get_account (test_routes.TestAccountService.test_get_account)
+It should Read a single Account ... ok
+test_get_account_list (test_routes.TestAccountService.test_get_account_list)
+It should Get a list of Accounts ... ok
+test_get_account_list_empty (test_routes.TestAccountService.test_get_account_list_empty)
+It should Get an empty list when no Accounts exist ... ok
+test_get_account_not_found (test_routes.TestAccountService.test_get_account_not_found)
+It should not Read an Account that is not found ... ok
+test_health (test_routes.TestAccountService.test_health)
+It should be healthy ... ok
+test_index (test_routes.TestAccountService.test_index)
+It should get 200_OK from the Home Page ... ok
+test_method_not_allowed (test_routes.TestAccountService.test_method_not_allowed)
+It should not allow an illegal method call ... ok
+test_security_headers (test_routes.TestAccountService.test_security_headers)
+It should return security headers ... ok
+test_unsupported_media_type (test_routes.TestAccountService.test_unsupported_media_type)
+It should not Create an Account when sending the wrong media type ... ok
+test_update_account (test_routes.TestAccountService.test_update_account)
+It should Update an existing Account ... ok
+test_update_account_bad_request (test_routes.TestAccountService.test_update_account_bad_request)
+It should not Update an Account with invalid data ... ok
+test_update_account_not_found (test_routes.TestAccountService.test_update_account_not_found)
+It should not Update an Account that is not found ... ok
+test_update_account_unsupported_media_type (test_routes.TestAccountService.test_update_account_unsupported_media_type)
+It should not Update an Account when sending the wrong media type ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 1.245s
+
+OK
+Name                               Stmts   Miss  Cover   Missing
+----------------------------------------------------------------
+service\__init__.py                   23      3    87%   37-40
+service\common\__init__.py             0      0   100%
+service\common\cli_commands.py         8      0   100%
+service\common\error_handlers.py      33      3    91%   76-78
+service\common\log_handlers.py        11      1    91%   21
+service\common\status.py              47      1    98%
+service\config.py                     12      5    58%   12-16
+service\models.py                     70      1    99%   32
+service\routes.py                     58      0   100%
+----------------------------------------------------------------
+TOTAL                                262     14    95%
