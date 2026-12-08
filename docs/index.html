@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevOps Capstone Project — Power BI Analytics Report</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Power BI Top Application Bar -->
+  <header class="pbi-topbar">
+    <div class="pbi-brand">
+      <div class="pbi-logo" aria-hidden="true">
+        <span class="bar b1"></span>
+        <span class="bar b2"></span>
+        <span class="bar b3"></span>
+      </div>
+      <div class="pbi-title-group">
+        <h1>DevOps Capstone: Customer Accounts Microservice</h1>
+        <span class="pbi-subtitle">Workspace: <strong>ChrisDamian / devops-capstone-project</strong> &bull; IBM-CD0285EN</span>
+      </div>
+    </div>
+
+    <div class="pbi-actions">
+      <div class="pbi-filter-pill" id="activeFilterBadge" title="Active cross-filters">
+        <span class="dot"></span>
+        <span id="filterSummaryText">All Data (No Filters)</span>
+      </div>
+      <button class="pbi-btn" id="resetFiltersBtn" type="button" title="Clear all slicers and chart selections">
+        Reset Filters
+      </button>
+      <button class="pbi-btn" id="toggleThemeBtn" type="button" title="Toggle Light / Dark Canvas">
+        Dark Canvas
+      </button>
+      <a class="pbi-btn pbi-btn-primary" href="https://github.com/ChrisDamian/devops-capstone-project" target="_blank" rel="noopener noreferrer">
+        GitHub Repo &nearr;
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Power BI Shell: Slicer Pane + Report Canvas -->
+  <div class="pbi-shell">
+    <!-- Left Slicer / Filter Pane -->
+    <aside class="pbi-slicers" aria-label="Report Slicers">
+      <div class="slicer-pane-header">
+        <h2>Filters &amp; Slicers</h2>
+        <span class="slicer-hint">Click to cross-filter</span>
+      </div>
+
+      <section class="slicer-card">
+        <h3>Kanban Pipeline</h3>
+        <div class="slicer-list" id="slicerPipeline"></div>
+      </section>
+
+      <section class="slicer-card">
+        <h3>Story Points (S / M / L / XL)</h3>
+        <div class="slicer-list" id="slicerPoints"></div>
+      </section>
+
+      <section class="slicer-card">
+        <h3>GitHub Label</h3>
+        <div class="slicer-list" id="slicerLabel"></div>
+      </section>
+
+      <section class="slicer-card">
+        <h3>Lab Checklist Status</h3>
+        <div class="slicer-list" id="slicerChecklist"></div>
+      </section>
+
+      <section class="slicer-card slicer-meta">
+        <h3>Repository Snapshot</h3>
+        <dl class="meta-dl">
+          <dt>Service</dt><dd>Flask + SQLAlchemy</dd>
+          <dt>Database</dt><dd>PostgreSQL (Ephemeral)</dd>
+          <dt>CI/CD</dt><dd>Tekton + K3D / OpenShift</dd>
+          <dt>Coverage Goal</dt><dd>95% (TDD)</dd>
+        </dl>
+      </section>
+    </aside>
+
+    <!-- Report Canvas -->
+    <main class="pbi-canvas" id="reportCanvas">
+      <!-- PAGE 1: SPRINT & BACKLOG OVERVIEW -->
+      <section class="report-page active" id="page-overview" role="tabpanel" aria-labelledby="tab-overview">
+        <div class="kpi-row" id="overviewKpis"></div>
+
+        <div class="visual-grid two-col">
+          <article class="visual-card">
+            <div class="visual-header">
+              <div>
+                <h3>Story Points by Kanban Pipeline</h3>
+                <p>Click a bar to cross-filter the report</p>
+              </div>
+              <span class="visual-tag">Bar Visual</span>
+            </div>
+            <div class="visual-body" id="chartPipelinePoints"></div>
+          </article>
+
+          <article class="visual-card">
+            <div class="visual-header">
+              <div>
+                <h3>Backlog Distribution by T-Shirt Size</h3>
+                <p>3 = S &bull; 5 = M &bull; 8 = L &bull; 13 = XL</p>
+              </div>
+              <span class="visual-tag">Donut Visual</span>
+            </div>
+            <div class="visual-body donut-layout" id="chartSizeDonut"></div>
+          </article>
+        </div>
+
+        <article class="visual-card full-width">
+          <div class="visual-header">
+            <div>
+              <h3>Customer Accounts Microservice — 7 User Stories Matrix</h3>
+              <p>Sprint 1 planning board data (Pipeline, Story Points, Labels, Acceptance Scope)</p>
+            </div>
+            <span class="visual-tag">Matrix Table</span>
+          </div>
+          <div class="table-wrap">
+            <table class="pbi-table" id="storiesTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>User Story</th>
+                  <th>Pipeline</th>
+                  <th>Size</th>
+                  <th>Points</th>
+                  <th>Labels</th>
+                  <th>Sprint Ready</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- PAGE 2: MICROSERVICE ARCHITECTURE & API -->
+      <section class="report-page" id="page-architecture" role="tabpanel" aria-labelledby="tab-architecture">
+        <div class="kpi-row" id="archKpis"></div>
+
+        <div class="visual-grid two-col">
+          <article class="visual-card">
+            <div class="visual-header">
+              <div>
+                <h3>REST API Endpoints Status (service/routes.py)</h3>
+                <p>Implemented vs. TDD backlog routes for Account Service v1.0</p>
+              </div>
+              <span class="visual-tag">API Matrix</span>
+            </div>
+            <div class="table-wrap">
+              <table class="pbi-table" id="routesTable">
+                <thead>
+                  <tr>
+                    <th>Method</th>
+                    <th>Endpoint</th>
+                    <th>Operation</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="visual-card">
+            <div class="visual-header">
+              <div>
+                <h3>Account Data Model (service/models.py)</h3>
+                <p>SQLAlchemy schema &amp; field constraints</p>
+              </div>
+              <span class="visual-tag">Schema Table</span>
+            </div>
+            <div class="table-wrap">
+              <table class="pbi-table" id="modelTable">
+                <thead>
+                  <tr>
+                    <th>Field</th>
+                    <th>Type</th>
+                    <th>Optional</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <article class="visual-card full-width">
+          <div class="visual-header">
+            <div>
+              <h3>Repository Layout &amp; DevOps Toolchain</h3>
+              <p>Extracted from repository structure (service/, tests/, tekton/, deploy/, .devcontainer/)</p>
+            </div>
+            <span class="visual-tag">Architecture</span>
+          </div>
+          <div class="toolchain-grid" id="toolchainGrid"></div>
+        </article>
+      </section>
+
+      <!-- PAGE 3: LAB CHECKLIST & DELIVERABLES (Q1-Q10) -->
+      <section class="report-page" id="page-checklist" role="tabpanel" aria-labelledby="tab-checklist">
+        <div class="kpi-row" id="checklistKpis"></div>
+
+        <div class="visual-grid two-col">
+          <article class="visual-card">
+            <div class="visual-header">
+              <div>
+                <h3>Coursera Capstone Checklist (Q1–Q10)</h3>
+                <p>Click any status pill to toggle verification state (saved locally)</p>
+              </div>
+              <span class="visual-tag">Compliance Matrix</span>
+            </div>
+            <div class="table-wrap">
+              <table class="pbi-table" id="checklistTable">
+                <thead>
+                  <tr>
+                    <th>Q#</th>
+                    <th>Requirement</th>
+                    <th>Deliverable / Artifact</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="visual-card">
+            <div class="visual-header">
+              <div>
+                <h3>Required Kanban Screenshots Tracker</h3>
+                <p>Exact filenames required for lab submission (Q5, Q6, Q7, Q9)</p>
+              </div>
+              <span class="visual-tag">Deliverables</span>
+            </div>
+            <div class="screenshots-list" id="screenshotsList"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Power BI Bottom Report Page Tabs -->
+  <footer class="pbi-footer">
+    <nav class="pbi-tabs" role="tablist" aria-label="Report Pages">
+      <button class="pbi-tab active" id="tab-overview" data-page="page-overview" role="tab" aria-selected="true" type="button">
+        Page 1: Sprint &amp; Backlog Overview
+      </button>
+      <button class="pbi-tab" id="tab-architecture" data-page="page-architecture" role="tab" aria-selected="false" type="button">
+        Page 2: Microservice &amp; API
+      </button>
+      <button class="pbi-tab" id="tab-checklist" data-page="page-checklist" role="tab" aria-selected="false" type="button">
+        Page 3: Lab Checklist (Q1–Q10)
+      </button>
+    </nav>
+    <div class="pbi-statusbar">
+      <span id="rowCountStatus">Showing 7 of 7 user stories</span>
+      <span>&bull;</span>
+      <span>GitHub Pages Ready</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
