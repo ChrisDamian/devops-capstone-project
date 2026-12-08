@@ -50,7 +50,7 @@ class TestAccount(unittest.TestCase):
         """It should Create an Account and assert that it exists"""
         fake_account = AccountFactory()
         # pylint: disable=unexpected-keyword-arg
-        account = Account(
+        account = Account(  # type: ignore
             name=fake_account.name,
             email=fake_account.email,
             address=fake_account.address,
@@ -175,3 +175,19 @@ class TestAccount(unittest.TestCase):
         """It should not Deserialize an account with a TypeError"""
         account = Account()
         self.assertRaises(DataValidationError, account.deserialize, [])
+
+    def test_repr_account(self):
+        """It should return a string representation of an Account"""
+        account = AccountFactory()
+        account.create()
+        self.assertEqual(repr(account), f"<Account {account.name} id=[{account.id}]>")
+
+    def test_deserialize_without_date_joined(self):
+        """It should Deserialize an account defaulting date_joined to today"""
+        from datetime import date
+        account = AccountFactory()
+        data = account.serialize()
+        data.pop("date_joined", None)
+        new_account = Account()
+        new_account.deserialize(data)
+        self.assertEqual(new_account.date_joined, date.today())
